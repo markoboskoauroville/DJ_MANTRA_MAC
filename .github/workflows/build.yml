@@ -27,16 +27,20 @@ jobs:
         uses: jwlawson/actions-setup-cmake@v2.2
         with:
           cmake-version: "3.21.x"
-      # brew install hung for an hour on macos-15-intel (13.12.2026): no auto-update, a time limit, and the build
-      # goes on without ccache when it cannot be installed (cmake uses ccache only when it is found).
+      # No Homebrew here: brew hung for an hour (13.12.2026), and a brew killed by its time limit while upgrading
+      # pkgconf left pkg-config broken, so libsndfile was found without its mpg123 link flags (v2 link failure).
+      # ccache comes as the official prebuilt macOS binary instead; the build goes on without it if the download fails.
       - name: Install ccache
-        timeout-minutes: 8
+        timeout-minutes: 3
         continue-on-error: true
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALL_CLEANUP: "1"
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
-        run: command -v ccache || brew install ccache
+        run: |
+          command -v ccache && exit 0
+          curl -fsSL -o /tmp/ccache.tgz https://github.com/ccache/ccache/releases/download/v4.10.2/ccache-4.10.2-darwin.tar.gz
+          tar -xzf /tmp/ccache.tgz -C /tmp
+          sudo install -m 755 /tmp/ccache-4.10.2-darwin/ccache /usr/local/bin/ccache
+          ccache --version | head -1
+      - name: Check pkg-config
+        run: command -v pkg-config && pkg-config --version
       - name: Build environment name
         run: tools/macos_arm64-cross-release_buildenv.sh name
       - name: Build environment

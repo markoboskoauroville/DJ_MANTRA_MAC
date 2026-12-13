@@ -4,6 +4,8 @@
 #include "djmantra/analysebridge.h"
 
 #include <QApplication>
+#include <QCryptographicHash>
+#include <QFile>
 #include <QDir>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -182,6 +184,63 @@ bool processRunning(const QString& pattern) {
 
 const QString kDjayExe = QStringLiteral("/Applications/djay Pro.app/Contents/MacOS");
 
+// The shared song sidecar (djayan, schema mantra-song-analysis/1): <song>.analysis.json next to the song,
+// or ~/Library/Application Support/Mantra/analysis/<sha256 of the first MB>.json.
+QString sidecarPath(const QString& location, const QJsonObject& r) {
+    const QString given = r.value(QStringLiteral("sidecar")).toString();
+    if (!given.isEmpty() && QFileInfo::exists(given)) {
+        return given;
+    }
+    const QString next = location + QStringLiteral(".analysis.json");
+    if (QFileInfo::exists(next)) {
+        return next;
+    }
+    QFile f(location);
+    if (f.open(QIODevice::ReadOnly)) {
+        const QByteArray sha = QCryptographicHash::hash(f.read(1 << 20), QCryptographicHash::Sha256).toHex();
+        const QString fb = QDir::homePath() +
+                QStringLiteral("/Library/Application Support/Mantra/analysis/") +
+                QString::fromLatin1(sha) + QStringLiteral(".json");
+        if (QFileInfo::exists(fb)) {
+            return fb;
+        }
+    }
+    return QString();
+}
+
+// djay Pro's own sections (Marko 13.12.2026: djay's sections are the source of truth for DJ Mantra):
+// "djay_sections" in djayan's result or in the sidecar. Empty when djay's are not there yet.
+QJsonArray djaySections(const QString& location, const QJsonObject& r) {
+    QJsonArray a = r.value(QStringLiteral("djay_sections")).toArray();
+    if (!a.isEmpty()) {
+        return a;
+    }
+    const QString p = sidecarPath(location, r);
+    if (p.isEmpty()) {
+        return a;
+    }
+    QFile f(p);
+    if (!f.open(QIODevice::ReadOnly)) {
+        return a;
+    }
+    const QJsonDocument doc = QJsonDocument::fromJson(f.readAll());
+    return doc.object().value(QStringLiteral("djay_sections")).toArray();
+}
+
+bool sidecarHasDjaySections(const QString& location) {
+    QFile f(location + QStringLiteral(".analysis.json"));
+    if (!f.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    const QByteArray all = f.readAll();
+    const int i = all.indexOf("\"djay_sections\"");
+    if (i < 0) {
+        return false;
+    }
+    const int j = all.indexOf('[', i);
+    return j > 0 && j + 1 < all.size() && all.mid(j + 1, 8).trimmed().startsWith('{');
+}
+
 } // namespace
 
 DjayAnalysis* DjayAnalysis::instance() {
@@ -227,7 +286,14 @@ void DjayAnalysis::enqueue(const TrackPointerList& tracks) {
 
 void DjayAnalysis::watchDeck(BaseTrackPlayer* pPlayer) {
     connect(pPlayer, &BaseTrackPlayer::newTrackLoaded, this, [this](TrackPointer pTrack) {
-        if (!pTrack || pTrack->getComment().contains(kCommentTag) || djayanPath().isEmpty()) {
+        if (!pTrack || djayanPath().isEmpty()) {
+            return;
+        }
+        const QString comment = pTrack->getComment();
+        // Already done, unless djay's own sections have arrived since ours were used.
+        if (comment.contains(kCommentTag) &&
+                !(comment.contains(QStringLiteral("sections ours")) &&
+                        sidecarHasDjaySections(pTrack->getLocation()))) {
             return;
         }
         qInfo() << "[DJ Mantra djay] loaded without analysis, queued quietly" << pTrack->getLocation();
@@ -460,9 +526,15 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
     };
 
     // Sections -> hot cues 1..8, intro and outro cues.
-    const QJsonArray sections = r.value(QStringLiteral("sections")).toArray();
+    // djay Pro's own sections first (the source of truth), ours only when djay's are missing.
+    QJsonArray sections = djaySections(pTrack->getLocation(), r);
+    QString sectionsFrom = QStringLiteral("djay");
+    if (sections.isEmpty()) {
+        sections = r.value(QStringLiteral("sections")).toArray();
+        sectionsFrom = QStringLiteral("ours");
+    }
     if (!sections.isEmpty() && sampleRate.isValid()) {
-        QString secSource = QStringLiteral("ours");
+        QString secSource = sectionsFrom;
         int slot = kSectionCueFirst;
         for (const auto& sv : sections) {
             const QJsonObject s = sv.toObject();
@@ -470,7 +542,7 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
             if (none(start)) {
                 continue;
             }
-            const QString src = s.value(QStringLiteral("source")).toString(QStringLiteral("ours"));
+            const QString src = s.value(QStringLiteral("source")).toString(sectionsFrom);
             secSource = src;
             // djayan: "kind" (intro, main, break, peak, outro) and "label" (A, B, ... same music).
             QString name = s.value(QStringLiteral("name")).toString();
