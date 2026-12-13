@@ -1,0 +1,77 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the round BPM display beside the mixer (djay's ring: pitch %, BPM, then the section; v1 shows the
+  key under the line, the section comes with the section detection in a later version).
+  Variables: i = deck number. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PlatterArea</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>290,-1</MinimumSize>
+    <MaximumSize>290,-1</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <Size>290f,250f</Size>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>Ring<Variable name="i"/></ObjectName>
+            <Layout>vertical</Layout>
+            <Size>250f,250f</Size>
+            <Children>
+              <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+              <NumberRate>
+                <TooltipId>rate_display</TooltipId>
+                <ObjectName>RingRateText</ObjectName>
+                <Size>250f,24f</Size>
+                <Channel><Variable name="i"/></Channel>
+                <Alignment>center</Alignment>
+                <NumberOfDigits>1</NumberOfDigits>
+              </NumberRate>
+              <NumberBpm>
+                <ObjectName>RingBpmText</ObjectName>
+                <TooltipId>visual_bpm</TooltipId>
+                <Size>250f,56f</Size>
+                <Alignment>center</Alignment>
+                <Channel><Variable name="i"/></Channel>
+                <NumberOfDigits>1</NumberOfDigits>
+                <Connection><ConfigKey><Variable name="group"/>,visual_bpm</ConfigKey></Connection>
+              </NumberBpm>
+              <WidgetGroup>
+                <Layout>horizontal</Layout>
+                <Size>250f,9f</Size>
+                <Children>
+                  <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+                  <WidgetGroup><ObjectName>RingLine</ObjectName><Size>150f,1f</Size><Children/></WidgetGroup>
+                  <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+                </Children>
+              </WidgetGroup>
+              <Key>
+                <ObjectName>RingKeyText<Variable name="i"/></ObjectName>
+                <TooltipId>visual_key</TooltipId>
+                <Size>250f,40f</Size>
+                <Alignment>center</Alignment>
+                <Channel><Variable name="i"/></Channel>
+                <Connection><ConfigKey><Variable name="group"/>,visual_key</ConfigKey></Connection>
+              </Key>
+              <Label>
+                <ObjectName>RingDeckLabel</ObjectName>
+                <Text>DECK <Variable name="i"/></Text>
+                <Size>250f,22f</Size>
+                <Alignment>center</Alignment>
+              </Label>
+              <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

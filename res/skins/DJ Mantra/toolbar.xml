@@ -1,0 +1,64 @@
+<!DOCTYPE template>
+<!-- DJ Mantra skin: the top bar (djay's title bar row). Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later. -->
+<Template>
+  <WidgetGroup>
+    <ObjectName>Toolbar</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,40</MinimumSize>
+    <MaximumSize>-1,40</MaximumSize>
+    <Children>
+      <PushButton>
+        <TooltipId>toggle_recording</TooltipId>
+        <ObjectName>RecButton</ObjectName>
+        <Size>40f,30f</Size>
+        <NumberStates>3</NumberStates>
+        <State><Number>0</Number><Text>&#9673;</Text></State>
+        <State><Number>1</Number><Text>&#9673;</Text></State>
+        <State><Number>2</Number><Text>&#9673;</Text></State>
+        <Connection><ConfigKey>[Recording],toggle_recording</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+        <Connection><ConfigKey>[Recording],status</ConfigKey><ConnectValueFromWidget>false</ConnectValueFromWidget></Connection>
+      </PushButton>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Label>
+        <ObjectName>AppTitle</ObjectName>
+        <Text>DJ Mantra</Text>
+        <Size>200f,30f</Size>
+        <Alignment>center</Alignment>
+      </Label>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Label>
+        <ObjectName>ToolbarLabel</ObjectName>
+        <Text>CPU</Text>
+        <Size>34f,30f</Size>
+        <Alignment>right</Alignment>
+      </Label>
+      <WidgetGroup>
+        <ObjectName>LatencyBox</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>64f,30f</Size>
+        <Children>
+          <WidgetGroup><Size>1f,12f</Size><Children/></WidgetGroup>
+          <VuMeter>
+            <TooltipId>audio_latency_usage</TooltipId>
+            <Size>60f,6f</Size>
+            <PathBack>skin:svg/latency_back.svg</PathBack>
+            <PathVu>skin:svg/latency_on.svg</PathVu>
+            <Horizontal>true</Horizontal>
+            <PeakHoldSize>3</PeakHoldSize>
+            <PeakHoldTime>1000</PeakHoldTime>
+            <PeakFallTime>100</PeakFallTime>
+            <PeakFallStep>1</PeakFallStep>
+            <Connection><ConfigKey>[App],audio_latency_usage</ConfigKey></Connection>
+          </VuMeter>
+        </Children>
+      </WidgetGroup>
+      <Label>
+        <ObjectName>ToolbarLabel</ObjectName>
+        <Text>Two Decks</Text>
+        <Size>110f,30f</Size>
+        <Alignment>center</Alignment>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

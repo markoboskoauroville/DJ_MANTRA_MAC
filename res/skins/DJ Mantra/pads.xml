@@ -1,0 +1,81 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the pad area (djay: header with mode and FX, eight pads). v1 pads are Mixxx hot cues 1-8.
+  Variables: i = deck number. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PadArea</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <MinimumSize>360,-1</MinimumSize>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>PadHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,42</MinimumSize>
+        <MaximumSize>-1,42</MaximumSize>
+        <Children>
+          <Label><ObjectName>PadModeLabel</ObjectName><Text>HOT CUES</Text><Size>110f,30f</Size><Alignment>left</Alignment></Label>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+          <Template src="skin:pad_header_button.xml">
+            <SetVariable name="ConfigKey"><Variable name="group"/>,quantize</SetVariable>
+            <SetVariable name="Text">Q</SetVariable>
+            <SetVariable name="TooltipId">quantize</SetVariable>
+            <SetVariable name="W">40</SetVariable>
+          </Template>
+          <Template src="skin:pad_header_button.xml">
+            <SetVariable name="ConfigKey"><Variable name="group"/>,slip_enabled</SetVariable>
+            <SetVariable name="Text">SLIP</SetVariable>
+            <SetVariable name="TooltipId">slip_mode</SetVariable>
+            <SetVariable name="W">58</SetVariable>
+          </Template>
+          <Template src="skin:pad_header_button.xml">
+            <SetVariable name="ConfigKey">[EffectRack1_EffectUnit<Variable name="i"/>],group_<Variable name="group"/>_enable</SetVariable>
+            <SetVariable name="Text">FX</SetVariable>
+            <SetVariable name="TooltipId">EffectUnit_deck_enabled</SetVariable>
+            <SetVariable name="W">48</SetVariable>
+          </Template>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+          <Template src="skin:pad_header_button.xml">
+            <SetVariable name="ConfigKey"><Variable name="group"/>,eject</SetVariable>
+            <SetVariable name="Text">&#9167;</SetVariable>
+            <SetVariable name="TooltipId">eject</SetVariable>
+            <SetVariable name="W">40</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>PadGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>PadRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">1</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">2</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">3</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">4</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>PadRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">5</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">6</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">7</SetVariable></Template>
+              <Template src="skin:hotcue.xml"><SetVariable name="n">8</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,60 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: gain, channel fader and level meter of a mixer channel (djay: N, gain, fader over the meter).
+  Variables: i = deck number. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>FaderColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>96,-1</MinimumSize>
+    <MaximumSize>96,-1</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>1f,8f</Size><Children/></WidgetGroup>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey"><Variable name="group"/>,pregain</SetVariable>
+        <SetVariable name="Label">GAIN</SetVariable>
+        <SetVariable name="TooltipId">pregain</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>f,me</SizePolicy>
+        <MinimumSize>96,120</MinimumSize>
+        <MaximumSize>96,200</MaximumSize>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+          <SliderComposed>
+            <TooltipId>channel_volume</TooltipId>
+            <SizePolicy>f,me</SizePolicy>
+            <MinimumSize>58,120</MinimumSize>
+            <MaximumSize>58,200</MaximumSize>
+            <Handle scalemode="STRETCH_ASPECT">skin:svg/fader_handle.svg</Handle>
+            <Slider scalemode="STRETCH">skin:svg/fader_track.svg</Slider>
+            <Horizontal>false</Horizontal>
+            <Connection><ConfigKey><Variable name="group"/>,volume</ConfigKey></Connection>
+          </SliderComposed>
+          <WidgetGroup><Size>4f,1f</Size><Children/></WidgetGroup>
+          <VuMeter>
+            <TooltipId>channel_VuMeter</TooltipId>
+            <SizePolicy>f,me</SizePolicy>
+            <MinimumSize>14,120</MinimumSize>
+            <MaximumSize>14,200</MaximumSize>
+            <PathBack scalemode="STRETCH">skin:svg/vu_back.svg</PathBack>
+            <PathVu scalemode="STRETCH">skin:svg/vu_on.svg</PathVu>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>500</PeakHoldTime>
+            <PeakFallTime>10</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection><ConfigKey><Variable name="group"/>,vu_meter</ConfigKey></Connection>
+          </VuMeter>
+          <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><Size>1f,8f</Size><Children/></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

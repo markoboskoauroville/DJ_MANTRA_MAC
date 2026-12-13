@@ -1,0 +1,24 @@
+<!DOCTYPE template>
+<!-- DJ Mantra skin: CUE of a deck. Variables: i. GPL-2.0-or-later. -->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <Size>120f,88f</Size>
+    <Children>
+      <PushButton>
+        <TooltipId>cue_default_cue_gotoandstop</TooltipId>
+        <ObjectName>CueButton</ObjectName>
+        <Size>116f,56f</Size>
+        <NumberStates>2</NumberStates>
+        <RightClickIsPushButton>true</RightClickIsPushButton>
+        <State><Number>0</Number><Text>CUE</Text></State>
+        <State><Number>1</Number><Text>CUE</Text></State>
+        <Connection><ConfigKey><Variable name="group"/>,cue_default</ConfigKey><ButtonState>LeftButton</ButtonState><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+        <Connection><ConfigKey><Variable name="group"/>,cue_gotoandstop</ConfigKey><ButtonState>RightButton</ButtonState><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+        <Connection><ConfigKey><Variable name="group"/>,cue_indicator</ConfigKey><ConnectValueFromWidget>false</ConnectValueFromWidget></Connection>
+      </PushButton>
+      <Label><ObjectName>TransportLabel</ObjectName><Text></Text><Size>116f,22f</Size><Alignment>center</Alignment></Label>
+    </Children>
+  </WidgetGroup>
+</Template>

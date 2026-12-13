@@ -1,0 +1,100 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: one scrolling waveform of the stacked pair at the top (djay's two waveforms, deck 1 above deck 2).
+  Variables: i = deck number. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>WaveformBox<Variable name="i"/></ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <Visual>
+        <TooltipId>waveform_display</TooltipId>
+        <Channel><Variable name="i"/></Channel>
+        <BgColor>#000000</BgColor>
+        <SignalColor>#e9dcc0</SignalColor>
+        <SignalHighColor></SignalHighColor>
+        <SignalMidColor></SignalMidColor>
+        <SignalLowColor></SignalLowColor>
+        <SignalRGBHighColor>#f3ead2</SignalRGBHighColor>
+        <SignalRGBMidColor>#e0a43a</SignalRGBMidColor>
+        <SignalRGBLowColor>#1c9fb3</SignalRGBLowColor>
+        <BeatColor>#4d4d4d</BeatColor>
+        <AxesColor>#202020</AxesColor>
+        <PlayPosColor>#e5e5e5</PlayPosColor>
+        <EndOfTrackColor>#ff3b30</EndOfTrackColor>
+        <SlipBorderOutlineColor>#ff9500</SlipBorderOutlineColor>
+        <SlipBorderTopOutlineSize>6</SlipBorderTopOutlineSize>
+        <SlipBorderBottomOutlineSize>6</SlipBorderBottomOutlineSize>
+        <PassthroughLabelColor>#ffffff</PassthroughLabelColor>
+        <DefaultMark>
+          <Align>top|right</Align>
+          <Color>#b2b227</Color>
+          <TextColor>#000000</TextColor>
+          <Text> %1 </Text>
+        </DefaultMark>
+        <Mark>
+          <Control>cue_point</Control>
+          <Text>CUE</Text>
+          <Align>top|right</Align>
+          <Color>#ff9500</Color>
+          <TextColor>#000000</TextColor>
+        </Mark>
+        <MarkRange>
+          <StartControl>loop_start_position</StartControl>
+          <EndControl>loop_end_position</EndControl>
+          <EnabledControl>loop_enabled</EnabledControl>
+          <Color>#30d158</Color>
+          <Opacity>0.35</Opacity>
+          <DisabledColor>#8e8f93</DisabledColor>
+          <DisabledOpacity>0.2</DisabledOpacity>
+        </MarkRange>
+        <Mark>
+          <Control>loop_start_position</Control>
+          <Text>IN</Text>
+          <Align>bottom|right</Align>
+          <Color>#30d158</Color>
+          <TextColor>#000000</TextColor>
+        </Mark>
+        <Mark>
+          <Control>loop_end_position</Control>
+          <Text>OUT</Text>
+          <Align>bottom|left</Align>
+          <Color>#30d158</Color>
+          <TextColor>#000000</TextColor>
+        </Mark>
+        <MarkRange>
+          <StartControl>intro_start_position</StartControl>
+          <EndControl>intro_end_position</EndControl>
+          <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+          <Color>#0a84ff</Color>
+          <Opacity>0.12</Opacity>
+        </MarkRange>
+        <Mark>
+          <Control>intro_start_position</Control>
+          <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+          <Text>Intro</Text>
+          <Align>top|right</Align>
+          <Color>#0a84ff</Color>
+          <TextColor>#ffffff</TextColor>
+        </Mark>
+        <MarkRange>
+          <StartControl>outro_start_position</StartControl>
+          <EndControl>outro_end_position</EndControl>
+          <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+          <Color>#0a84ff</Color>
+          <Opacity>0.12</Opacity>
+        </MarkRange>
+        <Mark>
+          <Control>outro_start_position</Control>
+          <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+          <Text>Outro</Text>
+          <Align>top|right</Align>
+          <Color>#0a84ff</Color>
+          <TextColor>#ffffff</TextColor>
+        </Mark>
+      </Visual>
+    </Children>
+  </WidgetGroup>
+</Template>

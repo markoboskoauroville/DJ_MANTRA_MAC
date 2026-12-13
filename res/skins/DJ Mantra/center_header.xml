@@ -1,0 +1,111 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the centre of the header row. djay shows its Phrase Meter here (sections: v2+); DJ Mantra v1 puts
+  the main and headphone controls here: headphone cue per deck, MAIN level, the main meters, CUE MIX and PHONES.
+  Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>CenterHeader</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>520,-1</MinimumSize>
+    <MaximumSize>520,-1</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <WidgetGroup>
+        <Layout>vertical</Layout>
+        <Size>64f,110f</Size>
+        <Children>
+          <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+          <PushButton>
+            <TooltipId>pfl</TooltipId>
+            <ObjectName>PflButton</ObjectName>
+            <Size>56f,40f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>&#127911;</Text></State>
+            <State><Number>1</Number><Text>&#127911;</Text></State>
+            <Connection><ConfigKey>[Channel1],pfl</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+          </PushButton>
+          <Label><ObjectName>KnobLabel</ObjectName><Text>CUE 1</Text><Size>56f,20f</Size><Alignment>center</Alignment></Label>
+          <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[Master],headMix</SetVariable>
+        <SetVariable name="Label">CUE MIX</SetVariable>
+        <SetVariable name="TooltipId">headMix</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[Master],gain</SetVariable>
+        <SetVariable name="Label">MAIN</SetVariable>
+        <SetVariable name="TooltipId">master_gain</SetVariable>
+        <SetVariable name="Unipolar">true</SetVariable>
+      </Template>
+      <WidgetGroup>
+        <ObjectName>MainMeters</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>40f,120f</Size>
+        <Children>
+          <VuMeter>
+            <TooltipId>master_VuMeterL</TooltipId>
+            <Size>14f,120f</Size>
+            <PathBack>skin:svg/vu_back.svg</PathBack>
+            <PathVu>skin:svg/vu_on.svg</PathVu>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>500</PeakHoldTime>
+            <PeakFallTime>10</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection><ConfigKey>[Main],vu_meter_left</ConfigKey></Connection>
+          </VuMeter>
+          <WidgetGroup><Size>6f,1f</Size><Children/></WidgetGroup>
+          <VuMeter>
+            <TooltipId>master_VuMeterR</TooltipId>
+            <Size>14f,120f</Size>
+            <PathBack>skin:svg/vu_back.svg</PathBack>
+            <PathVu>skin:svg/vu_on.svg</PathVu>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>500</PeakHoldTime>
+            <PeakFallTime>10</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection><ConfigKey>[Main],vu_meter_right</ConfigKey></Connection>
+          </VuMeter>
+        </Children>
+      </WidgetGroup>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[Master],headGain</SetVariable>
+        <SetVariable name="Label">PHONES</SetVariable>
+        <SetVariable name="TooltipId">headphone_gain</SetVariable>
+        <SetVariable name="Unipolar">true</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[Master],balance</SetVariable>
+        <SetVariable name="Label">BALANCE</SetVariable>
+        <SetVariable name="TooltipId">balance</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <WidgetGroup>
+        <Layout>vertical</Layout>
+        <Size>64f,110f</Size>
+        <Children>
+          <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+          <PushButton>
+            <TooltipId>pfl</TooltipId>
+            <ObjectName>PflButton</ObjectName>
+            <Size>56f,40f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>&#127911;</Text></State>
+            <State><Number>1</Number><Text>&#127911;</Text></State>
+            <Connection><ConfigKey>[Channel2],pfl</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+          </PushButton>
+          <Label><ObjectName>KnobLabel</ObjectName><Text>CUE 2</Text><Size>56f,20f</Size><Alignment>center</Alignment></Label>
+          <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

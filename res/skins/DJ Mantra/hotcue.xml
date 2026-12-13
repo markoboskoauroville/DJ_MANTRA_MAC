@@ -1,0 +1,16 @@
+<!DOCTYPE template>
+<!-- DJ Mantra skin: one pad (hot cue n). Variables: group, n. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later. -->
+<Template>
+  <HotcueButton>
+    <TooltipId>hotcue</TooltipId>
+    <ObjectName>Pad</ObjectName>
+    <SizePolicy>me,me</SizePolicy>
+    <MinimumSize>60,50</MinimumSize>
+    <Group><Variable name="group"/></Group>
+    <Hotcue><Variable name="n"/></Hotcue>
+    <NumberStates>3</NumberStates>
+    <State><Number>0</Number><Text>&#9654;  <Variable name="n"/></Text></State>
+    <State><Number>1</Number><Text>&#9654;  <Variable name="n"/></Text></State>
+    <State><Number>2</Number><Text>&#9654;  <Variable name="n"/></Text></State>
+  </HotcueButton>
+</Template>

@@ -1,0 +1,57 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the library (djay: sources and playlists on the left, the track list with its header and search
+  on the right). Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>LibraryContainer</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <MinimumSize>-1,160</MinimumSize>
+    <Children>
+      <Splitter>
+        <ObjectName>LibrarySplitter</ObjectName>
+        <Orientation>horizontal</Orientation>
+        <SizePolicy>me,me</SizePolicy>
+        <SplitSizesConfigKey>[DJMantra],librarySidebar_splitsize</SplitSizesConfigKey>
+        <SplitSizes>250,2300</SplitSizes>
+        <Collapsible>0,0</Collapsible>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SidebarBox</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <MinimumSize>160,-1</MinimumSize>
+            <Children>
+              <Label><ObjectName>SidebarTitle</ObjectName><Text>My Files</Text><Size>0me,40f</Size><Alignment>left</Alignment></Label>
+              <LibrarySidebar></LibrarySidebar>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>TracksBox</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>LibraryHeader</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,36</MinimumSize>
+                <MaximumSize>-1,36</MaximumSize>
+                <Children>
+                  <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+                  <SearchBox></SearchBox>
+                </Children>
+              </WidgetGroup>
+              <Library>
+                <ShowButtonText>false</ShowButtonText>
+                <TrackTableBackgroundColorOpacity>0.0</TrackTableBackgroundColorOpacity>
+              </Library>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </Splitter>
+    </Children>
+  </WidgetGroup>
+</Template>

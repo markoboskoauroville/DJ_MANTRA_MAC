@@ -1,0 +1,142 @@
+/* DJ Mantra skin, v1 (13.12.2026). Copyright (C) 2026 Marko Bosko. GPL-2.0-or-later.
+   Colours, sizes and spacing measured from a djay Pro 5 window capture on the BenQ display (2560x1415 points),
+   see docs/UI_CATALOGUE.md in the private repository. */
+
+#Mixxx, WWidget, WLabel, WNumber, WNumberPos, WNumberRate, WPushButton, WKey, WTrackProperty, WBeatSpinBox,
+WTrackTableView, WTrackTableViewHeader, WLibrarySidebar, WSearchLineEdit {
+  font-family: ".AppleSystemUIFont", "Helvetica Neue", "Helvetica";
+}
+
+#Mixxx { background-color: #101112; }
+WWidgetGroup { background-color: transparent; }
+
+/* ---------- top bar ---------- */
+#Toolbar { background-color: #111213; border-bottom: 1px solid #000000; }
+#AppTitle { color: #4a4b4e; font-size: 19px; font-weight: bold; }
+#ToolbarLabel { color: #d0d0d2; font-size: 13px; }
+WPushButton#RecButton { color: #8a8b8c; font-size: 20px; background: transparent; border: none; }
+WPushButton#RecButton[displayValue="1"] { color: #ff9500; }
+WPushButton#RecButton[displayValue="2"] { color: #ff3b30; }
+
+/* ---------- waveforms ---------- */
+#Waveforms { background-color: #000000; }
+#WaveformGap { background-color: #1a1a1a; }
+
+/* ---------- deck headers ---------- */
+#DeckHeaders { background-color: #101112; border-top: 1px solid #000000; }
+#DeckHeader1, #DeckHeader2 { padding: 4px 14px 4px 18px; }
+#DeckInfoRow { padding-top: 6px; }
+#DeckCover { margin-right: 14px; }
+#TitleText { color: #ffffff; font-size: 26px; padding-left: 2px; }
+#ArtistText { color: #aaaaaa; font-size: 22px; padding-left: 2px; padding-right: 18px; }
+#HeaderBpmText { color: #aaaaaa; font-size: 22px; }
+#TimeText { color: #ffffff; font-size: 26px; padding-right: 10px; }
+#KeyText1 { color: #ff9500; font-size: 26px; }
+#KeyText2 { color: #e65ccf; font-size: 26px; }
+#OverviewBox { padding-top: 6px; padding-bottom: 8px; }
+#CenterHeader { background-color: #101112; border-left: 1px solid #000000; border-right: 1px solid #000000; }
+
+/* ---------- deck controls row ---------- */
+#DeckControls { background-color: #1c1d1f; border-top: 2px solid #0c0c0d; }
+#SyncColumn { background-color: #1c1d1f; }
+#SyncBpmText { color: #ffffff; font-size: 26px; }
+#RateText { color: #8a8b8c; font-size: 17px; }
+#PadArea { background-color: #1c1d1f; border-left: 2px solid #0c0c0d; border-right: 2px solid #0c0c0d; }
+#PadHeader { padding-left: 14px; padding-right: 10px; }
+#PadModeLabel { color: #8a8b8c; font-size: 15px; font-weight: bold; }
+#PadGrid { background-color: #0c0c0d; }
+WHotcueButton#Pad {
+  background-color: #161719; color: #8a8b8c; font-size: 22px;
+  border: none; margin: 0px 1px 1px 0px;
+}
+WHotcueButton#Pad[pressed="true"] { background-color: #28292b; color: #ffffff; }
+WHotcueButton#Pad[displayValue="1"], WHotcueButton#Pad[displayValue="2"] { color: #ffffff; }
+WHotcueButton#Pad[light="true"] { color: #000000; }
+
+#PlatterArea { background-color: #1c1d1f; }
+#Ring1 { background-color: #000000; border: 3px solid #8a805f; border-radius: 125px; }
+#Ring2 { background-color: #000000; border: 3px solid #ff8c00; border-radius: 125px; }
+#RingRateText { color: #d0d0d2; font-size: 17px; }
+#RingBpmText { color: #ffffff; font-size: 46px; font-weight: bold; }
+#RingLine { background-color: #3a3b3e; }
+#RingKeyText1 { color: #e0d6a8; font-size: 28px; font-weight: bold; }
+#RingKeyText2 { color: #ff9500; font-size: 28px; font-weight: bold; }
+#RingDeckLabel { color: #8a8b8c; font-size: 13px; font-weight: bold; }
+
+#KnobColumn, #FaderColumn { background-color: #1c1d1f; }
+#MixerDivider { background-color: #0c0c0d; }
+#KnobLabel { color: #8a8b8c; font-size: 13px; font-weight: bold; }
+
+/* ---------- buttons (djay: panel-coloured fill, dark outline, rounded) ---------- */
+WPushButton {
+  background-color: #1c1d1f; color: #ffffff; border: 2px solid #0c0c0d; border-radius: 9px;
+  font-size: 15px; font-weight: bold;
+}
+WPushButton[pressed="true"] { background-color: #2c2d30; }
+WPushButton#SyncButton { font-size: 22px; }
+WPushButton#SyncButton[displayValue="1"] { background-color: #0a84ff; border-color: #0a84ff; }
+WPushButton#PlayButton { font-size: 30px; }
+WPushButton#PlayButton[displayValue="1"] { border: 3px solid #30d158; color: #30d158; }
+WPushButton#CueButton { font-size: 24px; color: #808080; }
+WPushButton#CueButton[displayValue="1"] { color: #ffffff; border-color: #ff9500; }
+WPushButton#PlainButton { font-size: 26px; font-weight: normal; border: none; background: transparent; color: #d0d0d2; }
+WPushButton#ArrowButton { font-size: 22px; border: none; background: transparent; color: #d0d0d2; }
+WPushButton#KeyLockButton { font-size: 13px; border: 2px solid #3a3b3e; border-radius: 6px; background: transparent; color: #d0d0d2; }
+WPushButton#KeyLockButton[displayValue="1"] { border-color: #0a84ff; color: #0a84ff; }
+WPushButton#PadHeaderButton { font-size: 14px; border: none; background: transparent; color: #8a8b8c; border-radius: 6px; }
+WPushButton#PadHeaderButton[displayValue="1"] { color: #0a84ff; }
+WPushButton#PflButton { font-size: 20px; }
+WPushButton#PflButton[displayValue="1"] { border-color: #ff9500; background-color: #3a2a10; }
+
+#TransportRow { background-color: #1c1d1f; border-top: 2px solid #0c0c0d; }
+#TransportLabel { color: #8a8b8c; font-size: 13px; }
+#SegmentBox { background-color: #1c1d1f; border: 2px solid #0c0c0d; border-radius: 9px; }
+WPushButton#SegmentButton { border: none; border-radius: 0px; background: transparent; font-size: 20px; }
+WPushButton#SegmentButton[pressed="true"] { background-color: #2c2d30; }
+WPushButton#LoopLabelButton { border: none; background: transparent; color: #8a8b8c; font-size: 13px; font-weight: normal; }
+WPushButton#LoopLabelButton[displayValue="1"] { color: #30d158; font-weight: bold; }
+WBeatSpinBox#LoopSize {
+  background: transparent; color: #ffffff; font-size: 24px; font-weight: bold;
+  border: none; border-left: 2px solid #0c0c0d; border-right: 2px solid #0c0c0d; qproperty-alignment: AlignCenter;
+}
+WBeatSpinBox#LoopSize::up-button, WBeatSpinBox#LoopSize::down-button { width: 0px; border: none; }
+
+/* ---------- library ---------- */
+#LibraryContainer { background-color: #111213; border-top: 2px solid #0c0c0d; }
+#SidebarBox { background-color: #111213; }
+#SidebarTitle { color: #ffffff; font-size: 15px; font-weight: bold; padding-left: 18px; }
+#LibraryHeader { background-color: #1a1b1d; padding-right: 10px; }
+WLibrarySidebar {
+  background-color: #111213; color: #ffffff; border: none; font-size: 14px; outline: none;
+  show-decoration-selected: 1;
+}
+WLibrarySidebar::item { padding: 5px 4px; border-radius: 6px; }
+WLibrarySidebar::item:selected { background-color: #414144; color: #ffffff; }
+WSearchLineEdit {
+  background-color: #2a2b2d; color: #ffffff; border: 1px solid #3a3b3e; border-radius: 7px;
+  padding: 2px 8px; font-size: 13px; min-width: 220px; max-width: 320px; min-height: 22px;
+}
+WTrackTableView {
+  background-color: #1d1e1f; alternate-background-color: #161718; color: #ffffff;
+  selection-background-color: #414144; selection-color: #ffffff;
+  border: none; gridline-color: #1d1e1f; font-size: 13px; outline: none;
+}
+WTrackTableViewHeader { background-color: #1a1b1d; border: none; }
+WTrackTableViewHeader::section {
+  background-color: #1a1b1d; color: #ffffff; border: none; border-right: 1px solid #2a2b2d;
+  padding: 4px 6px; font-size: 12px; font-weight: bold;
+}
+WLibrary, WLibraryTextBrowser { background-color: #1d1e1f; color: #ffffff; border: none; }
+
+QSplitter::handle { background-color: #0c0c0d; width: 2px; height: 2px; }
+
+QScrollBar:vertical { background: #111213; width: 10px; margin: 0px; }
+QScrollBar:horizontal { background: #111213; height: 10px; margin: 0px; }
+QScrollBar::handle:vertical { background: #3a3b3e; min-height: 30px; border-radius: 4px; margin: 1px; }
+QScrollBar::handle:horizontal { background: #3a3b3e; min-width: 30px; border-radius: 4px; margin: 1px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0px; height: 0px; border: none; background: none; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+
+QToolTip { background-color: #2a2b2d; color: #ffffff; border: 1px solid #3a3b3e; padding: 4px; }
+QMenu { background-color: #1c1d1f; color: #ffffff; border: 1px solid #3a3b3e; }
+QMenu::item:selected { background-color: #0a84ff; }

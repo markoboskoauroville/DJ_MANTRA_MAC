@@ -1,0 +1,48 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the transport row (djay: PLAY, CUE, loop | jump, crossfader, jump | loop, CUE, PLAY).
+  Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>TransportRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,104</MinimumSize>
+    <MaximumSize>-1,104</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>16f,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:play_cue.xml"><SetVariable name="i">1</SetVariable></Template>
+      <WidgetGroup><Size>40f,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:cue.xml"><SetVariable name="i">1</SetVariable></Template>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:loop.xml"><SetVariable name="i">1</SetVariable></Template>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:beatjump.xml"><SetVariable name="i">1</SetVariable></Template>
+      <WidgetGroup><Size>30f,1f</Size><Children/></WidgetGroup>
+      <WidgetGroup>
+        <Layout>vertical</Layout>
+        <Size>300f,88f</Size>
+        <Children>
+          <SliderComposed>
+            <TooltipId>crossfader</TooltipId>
+            <Size>300f,80f</Size>
+            <Handle scalemode="STRETCH_ASPECT">skin:svg/xfader_handle.svg</Handle>
+            <Slider scalemode="STRETCH">skin:svg/xfader_track.svg</Slider>
+            <Horizontal>true</Horizontal>
+            <Connection><ConfigKey>[Master],crossfader</ConfigKey></Connection>
+          </SliderComposed>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><Size>30f,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:beatjump.xml"><SetVariable name="i">2</SetVariable></Template>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:loop.xml"><SetVariable name="i">2</SetVariable></Template>
+      <WidgetGroup><Size>0me,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:cue.xml"><SetVariable name="i">2</SetVariable></Template>
+      <WidgetGroup><Size>40f,1f</Size><Children/></WidgetGroup>
+      <Template src="skin:play_cue.xml"><SetVariable name="i">2</SetVariable></Template>
+      <WidgetGroup><Size>16f,1f</Size><Children/></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

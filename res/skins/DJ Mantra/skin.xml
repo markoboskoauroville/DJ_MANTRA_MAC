@@ -1,25 +1,95 @@
 <!DOCTYPE skin>
-<!-- DJ Mantra skin (placeholder for the first build; the full djay-style layout follows). Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later. -->
+<!--
+  DJ Mantra skin, v1 (13.12.2026). Copyright (C) 2026 Marko Bosko. License: GPL-2.0-or-later.
+  A djay-style layout drawn for Mixxx: the stacked scrolling waveforms across the top, the two deck headers with
+  their overviews, the deck controls (SYNC and pitch, pads, the BPM ring) around the centre mixer, the transport
+  row with the crossfader, and the library below. Every element and the control it drives: docs/UI_CATALOGUE.md
+  (private repository).
+-->
 <skin>
   <manifest>
     <title>DJ Mantra</title>
     <author>Marko Bosko</author>
     <version>1</version>
-    <description>DJ Mantra: two decks, stacked waveforms, centre mixer, library.</description>
+    <description>DJ Mantra: two decks, stacked waveforms on top, centre mixer, library below (djay-style layout).</description>
     <language>en</language>
     <license>GPL-2.0-or-later</license>
     <attributes>
       <attribute config_key="[App],num_decks">2</attribute>
-      <attribute config_key="[App],num_samplers">0</attribute>
+      <attribute config_key="[App],num_samplers">4</attribute>
       <attribute config_key="[App],num_preview_decks">1</attribute>
+      <attribute persist="true" config_key="[Controls],ShowDurationRemaining">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_coverart">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_intro_outro_cues">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_library_coverart">0</attribute>
     </attributes>
   </manifest>
+
   <ObjectName>Mixxx</ObjectName>
-  <Size>1100me,700me</Size>
+  <Style src="skin:style.qss"/>
+  <Size>1200me,760me</Size>
   <Layout>vertical</Layout>
+
   <Children>
-    <Visual><Channel>1</Channel><BgColor>#0b0b0d</BgColor><SignalColor>#2aa1ff</SignalColor><PlayPosColor>#ffffff</PlayPosColor></Visual>
-    <Visual><Channel>2</Channel><BgColor>#0b0b0d</BgColor><SignalColor>#ff4f8b</SignalColor><PlayPosColor>#ffffff</PlayPosColor></Visual>
-    <Library><ShowButtonText>false</ShowButtonText></Library>
+    <Template src="skin:toolbar.xml"/>
+
+    <WidgetGroup>
+      <ObjectName>Waveforms</ObjectName>
+      <Layout>vertical</Layout>
+      <SizePolicy>me,me</SizePolicy>
+      <MinimumSize>-1,150</MinimumSize>
+      <MaximumSize>-1,300</MaximumSize>
+      <Children>
+        <Template src="skin:waveform.xml">
+          <SetVariable name="i">1</SetVariable>
+        </Template>
+        <WidgetGroup><ObjectName>WaveformGap</ObjectName><Size>0me,4f</Size><Children/></WidgetGroup>
+        <Template src="skin:waveform.xml">
+          <SetVariable name="i">2</SetVariable>
+        </Template>
+      </Children>
+    </WidgetGroup>
+
+    <WidgetGroup>
+      <ObjectName>DeckHeaders</ObjectName>
+      <Layout>horizontal</Layout>
+      <SizePolicy>me,f</SizePolicy>
+      <MinimumSize>-1,150</MinimumSize>
+      <MaximumSize>-1,150</MaximumSize>
+      <Children>
+        <Template src="skin:deck_header.xml">
+          <SetVariable name="i">1</SetVariable>
+        </Template>
+        <Template src="skin:center_header.xml"/>
+        <Template src="skin:deck_header.xml">
+          <SetVariable name="i">2</SetVariable>
+        </Template>
+      </Children>
+    </WidgetGroup>
+
+    <WidgetGroup>
+      <ObjectName>DeckControls</ObjectName>
+      <Layout>horizontal</Layout>
+      <SizePolicy>me,f</SizePolicy>
+      <MinimumSize>-1,300</MinimumSize>
+      <MaximumSize>-1,300</MaximumSize>
+      <Children>
+        <Template src="skin:sync_column.xml"><SetVariable name="i">1</SetVariable></Template>
+        <Template src="skin:pads.xml"><SetVariable name="i">1</SetVariable></Template>
+        <Template src="skin:platter.xml"><SetVariable name="i">1</SetVariable></Template>
+        <Template src="skin:knob_column.xml"><SetVariable name="i">1</SetVariable></Template>
+        <Template src="skin:fader_column.xml"><SetVariable name="i">1</SetVariable></Template>
+        <WidgetGroup><ObjectName>MixerDivider</ObjectName><Size>1f,0me</Size><Children/></WidgetGroup>
+        <Template src="skin:fader_column.xml"><SetVariable name="i">2</SetVariable></Template>
+        <Template src="skin:knob_column.xml"><SetVariable name="i">2</SetVariable></Template>
+        <Template src="skin:platter.xml"><SetVariable name="i">2</SetVariable></Template>
+        <Template src="skin:pads.xml"><SetVariable name="i">2</SetVariable></Template>
+        <Template src="skin:sync_column.xml"><SetVariable name="i">2</SetVariable></Template>
+      </Children>
+    </WidgetGroup>
+
+    <Template src="skin:transport.xml"/>
+
+    <Template src="skin:library.xml"/>
   </Children>
 </skin>

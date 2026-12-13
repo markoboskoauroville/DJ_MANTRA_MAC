@@ -1,0 +1,35 @@
+<!DOCTYPE template>
+<!-- DJ Mantra skin: djay's jump pair (here Mixxx beat jump back / forward by the beat jump size). Variables: i. GPL-2.0-or-later. -->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <Size>180f,88f</Size>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>SegmentBox</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>176f,56f</Size>
+        <Children>
+          <PushButton>
+            <TooltipId>beatjump_backward</TooltipId>
+            <ObjectName>SegmentButton</ObjectName>
+            <Size>88f,56f</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>&#9664;&#9664;</Text></State>
+            <Connection><ConfigKey><Variable name="group"/>,beatjump_backward</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+          </PushButton>
+          <PushButton>
+            <TooltipId>beatjump_forward</TooltipId>
+            <ObjectName>SegmentButton</ObjectName>
+            <Size>88f,56f</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>&#9654;&#9654;</Text></State>
+            <Connection><ConfigKey><Variable name="group"/>,beatjump_forward</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+          </PushButton>
+        </Children>
+      </WidgetGroup>
+      <Label><ObjectName>TransportLabel</ObjectName><Text>BEAT JUMP</Text><Size>176f,24f</Size><Alignment>center</Alignment></Label>
+    </Children>
+  </WidgetGroup>
+</Template>

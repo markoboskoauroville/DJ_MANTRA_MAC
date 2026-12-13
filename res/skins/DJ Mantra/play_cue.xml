@@ -1,0 +1,21 @@
+<!DOCTYPE template>
+<!-- DJ Mantra skin: PLAY and CUE of a deck (djay's big outlined buttons). Variables: i. GPL-2.0-or-later. -->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <Size>120f,88f</Size>
+    <Children>
+      <PushButton>
+        <TooltipId>play_cue_set</TooltipId>
+        <ObjectName>PlayButton</ObjectName>
+        <Size>116f,56f</Size>
+        <NumberStates>2</NumberStates>
+        <State><Number>0</Number><Text>&#9654;</Text></State>
+        <State><Number>1</Number><Text>&#9654;</Text></State>
+        <Connection><ConfigKey><Variable name="group"/>,play</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+      </PushButton>
+      <Label><ObjectName>TransportLabel</ObjectName><Text></Text><Size>116f,22f</Size><Alignment>center</Alignment></Label>
+    </Children>
+  </WidgetGroup>
+</Template>

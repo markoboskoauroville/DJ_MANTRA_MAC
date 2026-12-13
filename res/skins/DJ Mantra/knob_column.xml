@@ -1,0 +1,43 @@
+<!DOCTYPE template>
+<!--
+  DJ Mantra skin: the knob column of a mixer channel (djay: FILTER, then the three bands; djay's Neural Mix labels
+  VOCALS / HARM. / DRUMS come with stems in a later version, v1 has Mixxx's HIGH / MID / LOW equalizer).
+  Variables: i = deck number. Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>KnobColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>84,-1</MinimumSize>
+    <MaximumSize>84,-1</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[QuickEffectRack1_[Channel<Variable name="i"/>]],super1</SetVariable>
+        <SetVariable name="Label">FILTER</SetVariable>
+        <SetVariable name="TooltipId">QuickEffectRack_super1</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[EqualizerRack1_[Channel<Variable name="i"/>]_Effect1],parameter3</SetVariable>
+        <SetVariable name="Label">HIGH</SetVariable>
+        <SetVariable name="TooltipId">EqualizerRack_highkill</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[EqualizerRack1_[Channel<Variable name="i"/>]_Effect1],parameter2</SetVariable>
+        <SetVariable name="Label">MID</SetVariable>
+        <SetVariable name="TooltipId">EqualizerRack_midkill</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="ConfigKey">[EqualizerRack1_[Channel<Variable name="i"/>]_Effect1],parameter1</SetVariable>
+        <SetVariable name="Label">LOW</SetVariable>
+        <SetVariable name="TooltipId">EqualizerRack_lowkill</SetVariable>
+        <SetVariable name="Unipolar">false</SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,0me</Size><Children/></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>
