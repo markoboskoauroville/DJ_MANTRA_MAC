@@ -27,8 +27,16 @@ jobs:
         uses: jwlawson/actions-setup-cmake@v2.2
         with:
           cmake-version: "3.21.x"
+      # brew install hung for an hour on macos-15-intel (13.12.2026): no auto-update, a time limit, and the build
+      # goes on without ccache when it cannot be installed (cmake uses ccache only when it is found).
       - name: Install ccache
-        run: brew install ccache
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+        run: command -v ccache || brew install ccache
       - name: Build environment name
         run: tools/macos_arm64-cross-release_buildenv.sh name
       - name: Build environment
@@ -41,6 +49,7 @@ jobs:
           restore-keys: arm64-ccache-
       - name: Set up ccache
         run: |
+          command -v ccache || exit 0
           ccache --zero-stats
           ccache --max-size=3G
       - name: Configure
