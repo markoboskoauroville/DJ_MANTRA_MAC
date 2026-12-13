@@ -18,6 +18,7 @@
 
 #include "audio/frame.h"
 #include "audio/types.h"
+#include "mixer/basetrackplayer.h"
 #include "moc_analysebridge.cpp"
 #include "track/beats.h"
 #include "track/bpm.h"
@@ -218,6 +219,35 @@ void DjayAnalysis::enqueue(const TrackPointerList& tracks) {
                    "linked into ~/.local/bin)."));
         return;
     }
+    for (const auto& pTrack : tracks) {
+        add(pTrack, true);
+    }
+    qInfo() << "[DJ Mantra djay] queued" << tracks.size() << "track(s), pending" << pending();
+}
+
+void DjayAnalysis::watchDeck(BaseTrackPlayer* pPlayer) {
+    connect(pPlayer, &BaseTrackPlayer::newTrackLoaded, this, [this](TrackPointer pTrack) {
+        if (!pTrack || pTrack->getComment().contains(kCommentTag) || djayanPath().isEmpty()) {
+            return;
+        }
+        qInfo() << "[DJ Mantra djay] loaded without analysis, queued quietly" << pTrack->getLocation();
+        add(pTrack, false);
+    });
+}
+
+void DjayAnalysis::add(const TrackPointer& pTrack, bool send) {
+    if (!pTrack || pTrack->getLocation().isEmpty()) {
+        return;
+    }
+    if (pTrack == m_pCurrent) {
+        return;
+    }
+    for (auto& job : m_queue) {
+        if (job.pTrack == pTrack) {
+            job.send = job.send || send;
+            return;
+        }
+    }
     const bool idle = !m_pCurrent && m_queue.isEmpty();
     if (idle) {
         m_done = 0;
@@ -226,14 +256,10 @@ void DjayAnalysis::enqueue(const TrackPointerList& tracks) {
         m_report.clear();
         m_djayWasRunning = processRunning(kDjayExe);
     }
-    for (const auto& pTrack : tracks) {
-        if (pTrack && !pTrack->getLocation().isEmpty() && !m_queue.contains(pTrack) &&
-                pTrack != m_pCurrent) {
-            m_queue.append(pTrack);
-            ++m_total;
-        }
+    m_queue.append(Job{pTrack, send});
+    if (send) {
+        ++m_total; // only the menu's jobs are counted in the message at the end
     }
-    qInfo() << "[DJ Mantra djay] queued" << tracks.size() << "track(s), pending" << pending();
     if (idle) {
         startNext();
     }
@@ -245,7 +271,9 @@ void DjayAnalysis::startNext() {
         finishQueue();
         return;
     }
-    m_pCurrent = m_queue.takeFirst();
+    const Job job = m_queue.takeFirst();
+    m_pCurrent = job.pTrack;
+    m_currentSend = job.send;
     emit progress(m_done + m_failed, m_total, m_pCurrent->getTitle());
     auto* pProcess = new QProcess(this);
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -263,10 +291,17 @@ void DjayAnalysis::startNext() {
     m_timer.start();
     const QString exe = djayanPath();
     qInfo() << "[DJ Mantra djay] analyse" << m_pCurrent->getLocation() << "with" << exe;
-    pProcess->start(exe, {QStringLiteral("analyze"),
-                    m_pCurrent->getLocation(),
-                    QStringLiteral("--send"),
-                    QStringLiteral("--json")});
+    // Low priority: the audio engine always comes first.
+    QStringList args{QStringLiteral("-n"),
+            QStringLiteral("10"),
+            exe,
+            QStringLiteral("analyze"),
+            m_pCurrent->getLocation()};
+    if (m_currentSend) {
+        args << QStringLiteral("--send");
+    }
+    args << QStringLiteral("--json");
+    pProcess->start(QStringLiteral("/usr/bin/nice"), args);
     // A watchdog: a stuck run never blocks the queue.
     QPointer<QProcess> guard(pProcess);
     QTimer::singleShot(kTimeoutMs, this, [guard]() {
@@ -299,7 +334,7 @@ void DjayAnalysis::slotFinished(int exitCode, QProcess::ExitStatus status) {
         }
     }
     if (status != QProcess::NormalExit || result.isEmpty()) {
-        ++m_failed;
+        m_failed += m_currentSend ? 1 : 0;
         m_report << tr("%1: failed (exit %2) %3")
                             .arg(title)
                             .arg(exitCode)
@@ -307,7 +342,7 @@ void DjayAnalysis::slotFinished(int exitCode, QProcess::ExitStatus status) {
         qWarning() << "[DJ Mantra djay] failed" << title << exitCode << err.right(500);
     } else {
         const QString line = applyResult(m_pCurrent, result);
-        ++m_done;
+        m_done += m_currentSend ? 1 : 0;
         m_report << title + QStringLiteral(": ") + line.mid(kCommentTag.size() + 1);
         qInfo() << "[DJ Mantra djay] done" << title << line << m_timer.elapsed() << "ms";
     }

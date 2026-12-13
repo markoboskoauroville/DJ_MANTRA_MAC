@@ -1,7 +1,9 @@
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: decks hand loaded tracks to the djay analysis bridge.
 #include "mixer/playermanager.h"
 
 #include <QRegularExpression>
 
+#include "djmantra/analysebridge.h"
 #include "audio/types.h"
 #include "control/controlobject.h"
 #include "effects/effectsmanager.h"
@@ -368,6 +370,8 @@ void PlayerManager::addDeckInner() {
 
     m_players[handleGroup.handle()] = pDeck;
     m_decks.append(pDeck);
+    // DJ Mantra: a track loaded without djay/our analysis gets it quietly.
+    djmantra::DjayAnalysis::instance()->watchDeck(pDeck);
 
     // Register the deck output with SoundManager.
     m_pSoundManager->registerOutput(

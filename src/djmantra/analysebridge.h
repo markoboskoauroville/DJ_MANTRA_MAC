@@ -24,6 +24,8 @@
 
 #include "track/track_decl.h"
 
+class BaseTrackPlayer;
+
 namespace djmantra {
 
 class DjayAnalysis : public QObject {
@@ -31,7 +33,11 @@ class DjayAnalysis : public QObject {
   public:
     static DjayAnalysis* instance();
 
+    // From the track menu: djay Pro is asked to analyse a song it does not know yet (--send).
     void enqueue(const TrackPointerList& tracks);
+    // A deck: a loaded track with no "[DJ Mantra]" line yet is analysed quietly, with what djay
+    // already has stored plus our sections and grid phase (never opens djay by itself).
+    void watchDeck(BaseTrackPlayer* pPlayer);
     int pending() const {
         return m_queue.size() + (m_pCurrent ? 1 : 0);
     }
@@ -49,11 +55,17 @@ class DjayAnalysis : public QObject {
 
   private:
     explicit DjayAnalysis(QObject* pParent);
+    struct Job {
+        TrackPointer pTrack;
+        bool send;
+    };
+    void add(const TrackPointer& pTrack, bool send);
     void startNext();
     void finishQueue();
 
-    QList<TrackPointer> m_queue;
+    QList<Job> m_queue;
     TrackPointer m_pCurrent;
+    bool m_currentSend = false;
     QPointer<QProcess> m_pProcess;
     int m_done = 0;
     int m_failed = 0;
