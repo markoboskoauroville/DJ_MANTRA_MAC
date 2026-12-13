@@ -25,6 +25,7 @@
 #include "track/track_decl.h"
 
 class BaseTrackPlayer;
+class Library;
 
 namespace djmantra {
 
@@ -38,6 +39,9 @@ class DjayAnalysis : public QObject {
     // A deck: a loaded track with no "[DJ Mantra]" line yet is analysed quietly, with what djay
     // already has stored plus our sections and grid phase (never opens djay by itself).
     void watchDeck(BaseTrackPlayer* pPlayer);
+    // Results are saved to the library database at once (a loaded track is otherwise saved only
+    // when it leaves the track cache).
+    void setLibrary(Library* pLibrary);
     int pending() const {
         return m_queue.size() + (m_pCurrent ? 1 : 0);
     }
@@ -66,6 +70,7 @@ class DjayAnalysis : public QObject {
     QList<Job> m_queue;
     TrackPointer m_pCurrent;
     bool m_currentSend = false;
+    QPointer<Library> m_pLibrary;
     QPointer<QProcess> m_pProcess;
     int m_done = 0;
     int m_failed = 0;

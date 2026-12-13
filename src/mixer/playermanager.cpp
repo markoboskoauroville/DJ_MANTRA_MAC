@@ -162,6 +162,7 @@ PlayerManager::~PlayerManager() {
 
 void PlayerManager::bindToLibrary(Library* pLibrary) {
     m_pLibrary = pLibrary;
+    djmantra::DjayAnalysis::instance()->setLibrary(pLibrary); // DJ Mantra
     const auto locker = lockMutex(&m_mutex);
     connect(pLibrary, &Library::loadTrackToPlayer, this, &PlayerManager::slotLoadTrackToPlayer);
     connect(pLibrary,

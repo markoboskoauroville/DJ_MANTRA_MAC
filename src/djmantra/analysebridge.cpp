@@ -20,6 +20,8 @@
 
 #include "audio/frame.h"
 #include "audio/types.h"
+#include "library/library.h"
+#include "library/trackcollectionmanager.h"
 #include "mixer/basetrackplayer.h"
 #include "moc_analysebridge.cpp"
 #include "track/beats.h"
@@ -301,6 +303,10 @@ void DjayAnalysis::watchDeck(BaseTrackPlayer* pPlayer) {
     });
 }
 
+void DjayAnalysis::setLibrary(Library* pLibrary) {
+    m_pLibrary = pLibrary;
+}
+
 void DjayAnalysis::add(const TrackPointer& pTrack, bool send) {
     if (!pTrack || pTrack->getLocation().isEmpty()) {
         return;
@@ -408,6 +414,9 @@ void DjayAnalysis::slotFinished(int exitCode, QProcess::ExitStatus status) {
         qWarning() << "[DJ Mantra djay] failed" << title << exitCode << err.right(500);
     } else {
         const QString line = applyResult(m_pCurrent, result);
+        if (m_pLibrary) {
+            m_pLibrary->trackCollectionManager()->saveTrack(m_pCurrent);
+        }
         m_done += m_currentSend ? 1 : 0;
         m_report << title + QStringLiteral(": ") + line.mid(kCommentTag.size() + 1);
         qInfo() << "[DJ Mantra djay] done" << title << line << m_timer.elapsed() << "ms";
