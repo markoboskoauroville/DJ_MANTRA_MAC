@@ -21,6 +21,8 @@
 #include <QUrl>
 #include <QtDebug>
 
+#include "moc_updater.cpp"
+
 namespace djmantra {
 
 namespace {
