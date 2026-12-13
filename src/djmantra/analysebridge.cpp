@@ -153,7 +153,7 @@ mixxx::RgbColor sectionColor(const QString& name) {
     if (n.contains(QLatin1String("build"))) {
         return mixxx::RgbColor(0xF2C94C);
     }
-    if (n.contains(QLatin1String("drop")) || n.contains(QLatin1String("chorus")) || n.contains(QLatin1String("main")) || n.contains(QLatin1String("peak"))) {
+    if (n.contains(QLatin1String("drop")) || n.contains(QLatin1String("chorus")) || n.contains(QLatin1String("peak"))) {
         return mixxx::RgbColor(0xEB5757);
     }
     if (n.contains(QLatin1String("verse"))) {
@@ -250,7 +250,8 @@ void DjayAnalysis::startNext() {
     auto* pProcess = new QProcess(this);
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert(QStringLiteral("PATH"),
-            QDir::homePath() + "/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" +
+            QDir::homePath() + "/.local/bin:" + QDir::homePath() +
+                    "/.pyenv/shims:/opt/miniconda3/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" +
                     env.value(QStringLiteral("PATH")));
     pProcess->setProcessEnvironment(env);
     pProcess->setProcessChannelMode(QProcess::SeparateChannels);
@@ -262,7 +263,10 @@ void DjayAnalysis::startNext() {
     m_timer.start();
     const QString exe = djayanPath();
     qInfo() << "[DJ Mantra djay] analyse" << m_pCurrent->getLocation() << "with" << exe;
-    pProcess->start(exe, {QStringLiteral("analyze"), m_pCurrent->getLocation(), QStringLiteral("--json")});
+    pProcess->start(exe, {QStringLiteral("analyze"),
+                    m_pCurrent->getLocation(),
+                    QStringLiteral("--send"),
+                    QStringLiteral("--json")});
     // A watchdog: a stuck run never blocks the queue.
     QPointer<QProcess> guard(pProcess);
     QTimer::singleShot(kTimeoutMs, this, [guard]() {
@@ -433,9 +437,16 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
             }
             const QString src = s.value(QStringLiteral("source")).toString(QStringLiteral("ours"));
             secSource = src;
+            // djayan: "kind" (intro, main, break, peak, outro) and "label" (A, B, ... same music).
             QString name = s.value(QStringLiteral("name")).toString();
             if (name.isEmpty()) {
-                name = s.value(QStringLiteral("label")).toString(QStringLiteral("Section"));
+                const QString kind = s.value(QStringLiteral("kind")).toString();
+                const QString label = s.value(QStringLiteral("label")).toString();
+                name = kind.isEmpty() ? QStringLiteral("Section")
+                                      : kind.left(1).toUpper() + kind.mid(1);
+                if (!label.isEmpty()) {
+                    name += QStringLiteral(" ") + label;
+                }
             }
             while (slot < kSectionCueFirst + kSectionCueCount && taken.contains(slot)) {
                 ++slot;
@@ -488,7 +499,11 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
     }
 
     // djay's own cue points -> hot cues 9..16.
-    const QJsonArray cues = r.value(QStringLiteral("cues")).toArray();
+    // djayan: "cues": {"user": [seconds...], "magic": {...}, "source": "djay"} (or a plain array).
+    const QJsonValue cuesV = r.value(QStringLiteral("cues"));
+    const QJsonArray cues = cuesV.isArray()
+            ? cuesV.toArray()
+            : cuesV.toObject().value(QStringLiteral("user")).toArray();
     if (!cues.isEmpty() && sampleRate.isValid()) {
         int slot = kDjayCueFirst;
         int n = 0;
@@ -519,7 +534,10 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
     }
 
     // Main cue: djay's magic start, else the first downbeat.
-    const QJsonObject magic = r.value(QStringLiteral("magic")).toObject();
+    QJsonObject magic = r.value(QStringLiteral("magic")).toObject();
+    if (magic.isEmpty()) {
+        magic = cuesV.toObject().value(QStringLiteral("magic")).toObject();
+    }
     const double magicStart = number(magic.value(QStringLiteral("magicStartCueTime")));
     if (sampleRate.isValid()) {
         if (!none(magicStart) && magicStart >= 0) {
