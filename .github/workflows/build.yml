@@ -1,0 +1,93 @@
+# DJ Mantra for Mac: Mixxx 2.5.6 plus the DJ Mantra skin, compiled only here (MANTRA_MANIFEST compile-on-github.md).
+# Adapted from Mixxx's own .github/workflows/build.yml (job "macOS 15 arm64": Intel runner, cross-compiled to arm64
+# with Mixxx's prebuilt vcpkg build environment). Every push to main builds; the release vN (N = kVersion in
+# src/djmantra/updater.h) gets the dmg and is marked Latest.
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mac-arm64:
+    runs-on: macos-15-intel
+    timeout-minutes: 240
+    env:
+      BUILDENV_BASEPATH: /Users/runner/buildenv
+      CCACHE_DIR: /Users/runner/Library/Caches/ccache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up cmake
+        uses: jwlawson/actions-setup-cmake@v2.2
+        with:
+          cmake-version: "3.21.x"
+      - name: Install ccache
+        run: brew install ccache
+      - name: Build environment name
+        run: tools/macos_arm64-cross-release_buildenv.sh name
+      - name: Build environment
+        run: tools/macos_arm64-cross-release_buildenv.sh setup
+      - name: Compiler cache
+        uses: actions/cache@v4
+        with:
+          path: /Users/runner/Library/Caches/ccache
+          key: arm64-ccache-${{ github.run_number }}
+          restore-keys: arm64-ccache-
+      - name: Set up ccache
+        run: |
+          ccache --zero-stats
+          ccache --max-size=3G
+      - name: Configure
+        run: |
+          mkdir -p build && cd build
+          cmake -DBULK=ON -DCOREAUDIO=ON -DHSS1394=ON -DMACOS_BUNDLE=ON -DMODPLUG=ON -DQT6=ON -DWAVPACK=ON \
+            -DVCPKG_TARGET_TRIPLET=arm64-osx-min1100-release \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DWARNINGS_FATAL=OFF -DDEBUG_ASSERTIONS_FATAL=OFF \
+            -DBATTERY=ON -DBROADCAST=ON -DDOWNLOAD_MANUAL=OFF -DHID=ON -DKEYFINDER=ON -DLILV=ON -DOPUS=ON \
+            -DQTKEYCHAIN=ON -DVINYLCONTROL=ON -DBUILD_TESTING=OFF -DBUILD_BENCH=OFF \
+            ..
+      - name: Build
+        working-directory: build
+        env:
+          CCACHE_NOCOMPRESS: "true"
+        run: cmake --build . --config RelWithDebInfo --parallel 4
+      - name: Compiler cache stats
+        if: always()
+        run: ccache --show-stats || true
+      - name: Package
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 30
+          max_attempts: 12
+          retry_wait_seconds: 1
+          command: |
+            cd build
+            cpack -G DragNDrop -V
+      - name: Name the dmg
+        run: |
+          V=$(sed -n 's/^constexpr int kVersion = \([0-9]*\);/\1/p' src/djmantra/updater.h)
+          echo "V=$V" >> "$GITHUB_ENV"
+          mv build/*.dmg "build/DJMantra-v$V-arm64.dmg"
+          ls -la build/*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DJMantra-v${{ env.V }}-arm64
+          path: build/DJMantra-v${{ env.V }}-arm64.dmg
+      - name: Release vN (Latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="build/DJMantra-v$V-arm64.dmg"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" "$F" --clobber
+            gh release edit "v$V" --latest --target "$GITHUB_SHA"
+          else
+            gh release create "v$V" "$F" --target "$GITHUB_SHA" --latest --title "DJ Mantra v$V" --notes "DJ Mantra v$V for Mac (Apple silicon)."
+          fi

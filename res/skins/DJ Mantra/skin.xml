@@ -1,0 +1,25 @@
+<!DOCTYPE skin>
+<!-- DJ Mantra skin (placeholder for the first build; the full djay-style layout follows). Copyright (C) 2026 Marko Bosko, GPL-2.0-or-later. -->
+<skin>
+  <manifest>
+    <title>DJ Mantra</title>
+    <author>Marko Bosko</author>
+    <version>1</version>
+    <description>DJ Mantra: two decks, stacked waveforms, centre mixer, library.</description>
+    <language>en</language>
+    <license>GPL-2.0-or-later</license>
+    <attributes>
+      <attribute config_key="[App],num_decks">2</attribute>
+      <attribute config_key="[App],num_samplers">0</attribute>
+      <attribute config_key="[App],num_preview_decks">1</attribute>
+    </attributes>
+  </manifest>
+  <ObjectName>Mixxx</ObjectName>
+  <Size>1100me,700me</Size>
+  <Layout>vertical</Layout>
+  <Children>
+    <Visual><Channel>1</Channel><BgColor>#0b0b0d</BgColor><SignalColor>#2aa1ff</SignalColor><PlayPosColor>#ffffff</PlayPosColor></Visual>
+    <Visual><Channel>2</Channel><BgColor>#0b0b0d</BgColor><SignalColor>#ff4f8b</SignalColor><PlayPosColor>#ffffff</PlayPosColor></Visual>
+    <Library><ShowButtonText>false</ShowButtonText></Library>
+  </Children>
+</skin>
