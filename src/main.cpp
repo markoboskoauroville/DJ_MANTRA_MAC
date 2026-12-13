@@ -265,10 +265,10 @@ int main(int argc, char * argv[]) {
     // Solution: Start Mixxx with default settings, migrate the preferences, and then restart
     // immediately.
     if (!args.getSettingsPathSet()) {
-        // DJ Mantra (13.12.2026): its own settings folder, never the one of a stock Mixxx install
-        // (no migration of Mixxx settings either).
+        // DJ Mantra (13.12.2026): its own settings folder (named by its bundle id), never the one of a
+        // stock Mixxx install nor the "DJ Mantra" folder of the old Swift app (no migration either).
         const QString djMantraSettings = QDir::homePath() +
-                QStringLiteral("/Library/Application Support/DJ Mantra/");
+                QStringLiteral("/Library/Application Support/org.mantraproduction.djmantra/");
         QDir().mkpath(djMantraSettings);
         CmdlineArgs::Instance().setSettingsPath(djMantraSettings);
     }
