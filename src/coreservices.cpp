@@ -1,3 +1,4 @@
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: the Music folder is the library at the first start (no dialog).
 #include "coreservices.h"
 
 #include <QApplication>
@@ -594,10 +595,9 @@ void CoreServices::initialize(QApplication* pApp) {
         // resolves to) and a user hitting 'cancel'. If we get a blank return
         // but the user didn't hit cancel, we need to know this and let the
         // user take some course of action -- bkgood
-        QString fd = QFileDialog::getExistingDirectory(nullptr,
-                tr("Choose music library directory"),
-                QStandardPaths::writableLocation(
-                        QStandardPaths::MusicLocation));
+        // DJ Mantra: no question at the first start, the Mac's Music folder is the library
+        // (Preferences > Library adds or changes folders).
+        QString fd = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
         // request to add directory to database.
         if (!fd.isEmpty() && m_pLibrary->requestAddDir(fd)) {
             musicDirAdded = true;
