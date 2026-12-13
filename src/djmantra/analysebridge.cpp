@@ -527,11 +527,19 @@ QString DjayAnalysis::applyResult(const TrackPointer& pTrack, const QJsonObject&
 
     // Sections -> hot cues 1..8, intro and outro cues.
     // djay Pro's own sections first (the source of truth), ours only when djay's are missing.
+    // djayan schema (13.12.2026): "sections" = the truth named by "sections_truth" (djay when djay's are read),
+    // "ours_sections" = ours; older results had ours in "sections".
     QJsonArray sections = djaySections(pTrack->getLocation(), r);
     QString sectionsFrom = QStringLiteral("djay");
-    if (sections.isEmpty()) {
+    if (sections.isEmpty() && r.value(QStringLiteral("sections_truth")).toString() == QStringLiteral("djay")) {
         sections = r.value(QStringLiteral("sections")).toArray();
+    }
+    if (sections.isEmpty()) {
         sectionsFrom = QStringLiteral("ours");
+        sections = r.value(QStringLiteral("ours_sections")).toArray();
+        if (sections.isEmpty() && !r.contains(QStringLiteral("sections_truth"))) {
+            sections = r.value(QStringLiteral("sections")).toArray();
+        }
     }
     if (!sections.isEmpty() && sampleRate.isValid()) {
         QString secSource = sectionsFrom;

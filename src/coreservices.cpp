@@ -1,7 +1,9 @@
-// Modified for DJ Mantra by Marko Bosko, 13.12.2026: the Music folder is the library at the first start (no dialog).
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: the Music folder is the library at the first start (no dialog);
+// its own settings folder org.mantraproduction.djmantra.
 #include "coreservices.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QFileDialog>
 #include <QProcess>
 #include <QProcessEnvironment>
@@ -417,7 +419,12 @@ void CoreServices::initializeSettings() {
     // Solution: Start Mixxx with default settings, migrate the preferences, and then restart
     // immediately.
     if (!m_cmdlineArgs.getSettingsPathSet()) {
-        CmdlineArgs::Instance().setSettingsPath(Sandbox::migrateOldSettings());
+        // DJ Mantra: its own settings folder named by its bundle id, never Mixxx's sandbox container
+        // (Sandbox::migrateOldSettings() returned ~/Library/Containers/org.mixxx.mixxx/... and v1/v2 lived there).
+        const QString djMantraSettings = QDir::homePath() +
+                QStringLiteral("/Library/Application Support/org.mantraproduction.djmantra/");
+        QDir().mkpath(djMantraSettings);
+        CmdlineArgs::Instance().setSettingsPath(djMantraSettings);
     }
 #endif
     QString settingsPath = m_cmdlineArgs.getSettingsPath();
