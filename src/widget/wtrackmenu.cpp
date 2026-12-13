@@ -1,3 +1,4 @@
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: "Analyse with djay Pro" in the Analyze menu.
 #include "widget/wtrackmenu.h"
 
 #include <QCheckBox>
@@ -12,6 +13,7 @@
 #include "analyzer/analyzersilence.h"
 #include "analyzer/analyzertrack.h"
 #include "control/controlobject.h"
+#include "djmantra/analysebridge.h"
 #include "library/coverartutils.h"
 #include "library/dao/trackschema.h"
 #include "library/dlgtagfetcher.h"
@@ -550,6 +552,14 @@ void WTrackMenu::createActions() {
                 &QAction::triggered,
                 this,
                 &WTrackMenu::slotReanalyzeWithVariableTempo);
+
+        // DJ Mantra: djay Pro analyses the selection; its BPM, key, cues and our sections
+        // and grid phase come back into the track.
+        m_pAnalyzeWithDjayAction = make_parented<QAction>(tr("Analyse with djay Pro"), this);
+        connect(m_pAnalyzeWithDjayAction,
+                &QAction::triggered,
+                this,
+                &WTrackMenu::slotAnalyzeWithDjay);
     }
 
     // This action is only usable when m_deckGroup is set. That is true only
@@ -718,7 +728,11 @@ void WTrackMenu::setupActions() {
         m_pAnalyzeMenu->addAction(m_pReanalyzeAction);
         m_pAnalyzeMenu->addAction(m_pReanalyzeConstBpmAction);
         m_pAnalyzeMenu->addAction(m_pReanalyzeVarBpmAction);
+        m_pAnalyzeMenu->addSeparator();
+        m_pAnalyzeMenu->addAction(m_pAnalyzeWithDjayAction);
         addMenu(m_pAnalyzeMenu);
+        // DJ Mantra: also at the top level, one click from the track.
+        addAction(m_pAnalyzeWithDjayAction);
     }
 
     // This action is created only for menus instantiated by deck widgets (e.g.
@@ -1699,6 +1713,10 @@ void WTrackMenu::slotReanalyzeWithVariableTempo() {
     AnalyzerTrack::Options options;
     options.useFixedTempo = false;
     addToAnalysis(options);
+}
+
+void WTrackMenu::slotAnalyzeWithDjay() {
+    djmantra::DjayAnalysis::instance()->enqueue(getTrackPointers());
 }
 
 void WTrackMenu::slotLockBpm() {

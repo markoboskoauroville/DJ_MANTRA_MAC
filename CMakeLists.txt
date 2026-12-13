@@ -1240,6 +1240,7 @@ add_library(mixxx-lib STATIC EXCLUDE_FROM_ALL
   src/util/valuetransformer.cpp
   src/util/versionstore.cpp
   src/djmantra/updater.cpp
+  src/djmantra/analysebridge.cpp
   src/util/widgethelper.cpp
   src/util/workerthread.cpp
   src/util/workerthreadscheduler.cpp

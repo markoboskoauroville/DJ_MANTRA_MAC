@@ -14,7 +14,7 @@ class QNetworkReply;
 namespace djmantra {
 
 // The whole-number version of this DJ Mantra build (v1, v2, ...). Bumped with every release.
-constexpr int kVersion = 1;
+constexpr int kVersion = 2;
 // The public repository whose GitHub release "Latest" carries the next version.
 constexpr const char* kRepo = "markoboskoauroville/DJ_MANTRA_MAC";
 

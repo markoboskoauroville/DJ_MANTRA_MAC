@@ -1,3 +1,4 @@
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: key notation Lancelot/Traditional (Camelot, like djay) by default.
 #pragma once
 
 #include "preferences/usersettings.h"
@@ -39,7 +40,7 @@ class KeyDetectionSettings {
 
     // TODO(rryan): Enum
     DEFINE_PREFERENCE_HELPERS(KeyNotation, QString,
-                              KEY_CONFIG_KEY, KEY_NOTATION, KEY_NOTATION_TRADITIONAL);
+                              KEY_CONFIG_KEY, KEY_NOTATION, KEY_NOTATION_LANCELOT_AND_TRADITIONAL); // DJ Mantra: Camelot (Lancelot) like djay
 
     QString getCustomKeyNotation(mixxx::track::io::key::ChromaticKey key) {
         return m_pConfig->getValue<QString>(ConfigKey(KEY_CONFIG_KEY,

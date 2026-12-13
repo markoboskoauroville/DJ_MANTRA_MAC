@@ -1,3 +1,4 @@
+// Modified for DJ Mantra by Marko Bosko, 13.12.2026: "Analyse with djay Pro" in the Analyze menu.
 #pragma once
 
 #include <QMenu>
@@ -150,6 +151,7 @@ class WTrackMenu : public QMenu {
     void slotReanalyze();
     void slotReanalyzeWithFixedTempo();
     void slotReanalyzeWithVariableTempo();
+    void slotAnalyzeWithDjay(); // DJ Mantra
 
     // BPM
     void slotLockBpm();
@@ -330,6 +332,7 @@ class WTrackMenu : public QMenu {
     parented_ptr<QAction> m_pReanalyzeAction;
     parented_ptr<QAction> m_pReanalyzeConstBpmAction;
     parented_ptr<QAction> m_pReanalyzeVarBpmAction;
+    parented_ptr<QAction> m_pAnalyzeWithDjayAction; // DJ Mantra
 
     // Clear track metadata actions
     parented_ptr<QAction> m_pClearBeatsAction;
